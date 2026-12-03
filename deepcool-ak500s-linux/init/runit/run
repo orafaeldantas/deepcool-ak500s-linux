@@ -1,4 +1,0 @@
-#!/bin/sh
-# runit service for the DeepCool AK500S DIGITAL status display
-exec 2>&1
-exec @BINDIR@/deepcool-ak500s --config /etc/deepcool-ak500s.conf

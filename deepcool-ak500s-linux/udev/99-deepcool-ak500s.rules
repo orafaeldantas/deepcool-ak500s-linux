@@ -1,4 +1,0 @@
-# DeepCool AK DIGITAL status displays (USB 3633:0001-0004)
-# - lets the logged-in user talk to the display without sudo (uaccess)
-# - adds a stable /dev/deepcool-ak500s link
-SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3633", ATTRS{idProduct}=="000[1-4]", MODE="0660", TAG+="uaccess", SYMLINK+="deepcool-ak500s"
