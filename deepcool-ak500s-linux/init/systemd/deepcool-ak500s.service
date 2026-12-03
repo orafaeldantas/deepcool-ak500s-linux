@@ -1,0 +1,25 @@
+[Unit]
+Description=DeepCool AK500S DIGITAL status display
+Documentation=https://github.com/orafaeldantas/deepcool-ak500s-linux
+
+[Service]
+Type=simple
+ExecStart=@BINDIR@/deepcool-ak500s --config /etc/deepcool-ak500s.conf
+Restart=on-failure
+RestartSec=5
+
+# Hardening: it only reads /sys and /proc and writes to /dev/hidraw*
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+DevicePolicy=closed
+DeviceAllow=char-hidraw rw
+
+[Install]
+WantedBy=multi-user.target
